@@ -174,6 +174,18 @@ BOOT-LOADER contains the updater: NXP MCUXpresso SDK for MIMXRT1052
      playback without first tapping a track leaves that state unbuilt, so
      the shuffle/open reads it empty. Exact live trigger (count 0 vs.
      stale order array) needs one UART-logged run — see `GHIDRA.md` §3.
+8. **Display: IPS LCD, not OLED — settled (see `DISPLAY.md`).** The
+   panel init (`FUN_80086b60`) is a textbook ST7789 sequence (0x11 /
+   0x36 / 0x3A=0x55 RGB565 / 0xB2 5-byte porch / 0xB7 / 0xBB / 0xC0 /
+   0xC2 / 0xC3 / 0xC4 / 0xC6 / 0xD0=0xA4,0xA1 / 14-byte 0xE0/0xE1 gamma /
+   0x21 / 0x29 / 0x2C), sent over GPIO bit-banged 9-bit SPI
+   (GPIO2_IO20/21/22), pixel data via eLCDIF RGB mode 240×320 RGB565
+   16-bit bus (framebuffers 0x81F80000/0x81FCB000), brightness via
+   backlight PWM (PWM1 SM3). Zero `OLED` strings in any version; the
+   manual says IPS and only Hazer Leo's review says OLED (most likely
+   the IPS's deep blacks vs the T3's TN TFT). ST7789V most likely,
+   GC9307 clone possible — teardown flex marking decides. Touch IC
+   unnamed in firmware.
 
 ## 5. Open / not done
 
