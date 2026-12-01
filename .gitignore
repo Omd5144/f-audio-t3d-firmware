@@ -1,3 +1,8 @@
 extracted_*/
 __pycache__/
 *.pyc
+
+# Ghidra project + exports (large, local only)
+ghidra/
+ghidra-export/
+work/

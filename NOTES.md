@@ -81,7 +81,9 @@ BOOT-LOADER contains the updater: NXP MCUXpresso SDK for MIMXRT1052
    10×. `(reg & 0xFC) == 0xC0` on both → `ES9118EC x2 detect!` (MAINAPP
    file 0x14740), codec-type byte = 1. `== 0x70` on both → `ES90388Q2M x2
    detect!` (file 0x1475c — note the typo, "ES9038"+"8Q2M"), type = 2.
-   Else `audio codec no detect`. Drivers: `Source\dac_ess9038q2m.c` (7 refs)
+   Codec-type byte is at `0x800b7c10` (the decompiler prints it as
+   `*DAT_80014758` — that is the literal-pool slot; the pool word resolves
+   to 0x800b7c10). Else `audio codec no detect`. Drivers: `Source\dac_ess9038q2m.c` (7 refs)
    and `dac_ess9118ec.c` (8 refs). **No `ES9318` string, driver or
    reference exists anywhere in any of the three firmware versions.**
    ES9118 init tables (47 regs/chip) at file 0xb7c11 / 0xb7c32; ES9038Q2M
@@ -143,33 +145,57 @@ BOOT-LOADER contains the updater: NXP MCUXpresso SDK for MIMXRT1052
      written to the PWM compare register, plus MCTRL RUN3 + LDOK3.
      The brightness byte lives at 0x8010019b (settings struct in SDRAM).
      The Settings page (function 0x80055acc, `UI\SETUP\BRIGHT0.PNG` /
-     `BRIGHT1.PNG`) applies `r4+5` where r4 = max(0, stored−5) — so inside
-     the page the minimum applied is 5. BUT the stored byte itself can be
-     0, and the boot path (audio init 0x8001372e) and the screen-lock
-     restore path (0x800370c8) pass the raw stored byte — `set_brightness(0)`.
-     `set_brightness(0)` is also exactly what the screen-lock path calls
-     to turn the display off (0x800370b0). So: stored 0 → backlight fully
-     off on boot/unlock, and the user cannot see the UI to raise it.
-     Fix (for F.audio): clamp the stored/applied minimum above 0.
-   - **Shuffle/random no-sound — NOT localised.** No `shuffle`/`random`/
-     PRNG markers in code (no LCG constants, no `rand` strings); the play
-     mode is called `Random` in the UI. The bug could not be pinned to a
-     function from static analysis; needs live debugging on the device.
-     Hypotheses only (unproven): the shuffle/next-track path skips the
-     first-track priming (decoder/DMA start or DAC unmute), or the
-     playlist index is uninitialised when Random is entered without
-     playing track 0 first.
+     `BRIGHT1.PNG`) keeps a slider 0..50 and applies/stores `slider + 5`
+     (so inside the page the minimum applied is 5). BUT the stored byte
+     itself can be 0, and the boot path (audio init 0x8001372e) and the
+     screen-lock restore path (0x800370c8) pass the raw stored byte —
+     `set_brightness(0)`. The factory default is 10 (`FUN_800863f0`), but
+     the settings-load path (`0x8008903c–4c`) clamps the max to 55 only and
+     never clamps the minimum, and the byte is 0 in `.bss` before settings
+     are initialised — so a first boot, or a zeroed settings block, gives
+     stored 0. `set_brightness(0)` is also exactly what the screen-lock
+     path calls to turn the display off (0x800370b0). So: stored 0 →
+     backlight fully off on boot/unlock, and the user cannot see the UI to
+     raise it. Fix (for F.audio): clamp the applied minimum above 0 in
+     `set_brightness()` itself — one line, covers boot, unlock and load.
+   - **Shuffle/random no-sound — LOCALISED by Ghidra (see `GHIDRA.md` §3).**
+     Random is a real Fisher-Yates shuffle (`FUN_8005d57c`, current track
+     forced first) driven by a real LCG PRNG (`FUN_80095ae8`, mult
+     0x015A4E35, seeded from a hardware counter at 0x401EC024 — the earlier
+     "no PRNG markers" note is overturned; the constants live in `.data`,
+     not as immediates). The next-track picker is `FUN_8005dfc0` (mode byte
+     `0x80100195`: 0 Normal / 1 All-loop / 2 Loop-one / 3 Random; index
+     `0x8010016c`, count `0x80100170`, shuffled flag `0x80100208`, order
+     array pointer `0x80100174`). The open path `FUN_800627a8` →
+     `FUN_80063234` returns 0 (→ silence + 0x89 message) when the count is
+     0, the order pointer is NULL, or the playlist object (`0x8016a860`)
+     is empty. The order array is built ONLY by the list-UI track-advance
+     rebuild (`FUN_8005137c`). Prime suspect: entering Random and starting
+     playback without first tapping a track leaves that state unbuilt, so
+     the shuffle/open reads it empty. Exact live trigger (count 0 vs.
+     stale order array) needs one UART-logged run — see `GHIDRA.md` §3.
 
 ## 5. Open / not done
 
-- Ghidra headless analysis was NOT run: no JDK exists on this VM
-  (`/usr/lib/jvm/` empty, `java` not found; Ghidra 12.2 needs JDK 25).
-  An `apt-get install openjdk-25-jdk` was started in the background and
-  was still running (apt-get update slow) when this report was written.
-  All findings above are from `strings`, Python parsing and ARM objdump
-  (`arm-zephyr-eabi-objdump`, full disassembly in `/tmp/mainapp_v62.asm`,
-  424,747 lines) — no decompiler output was used.
-- `capstone` for python3 is not installed on this VM.
+- **Ghidra: DONE (2026-12-02).** Full headless auto-analysis of MAINAPP
+  (3,548 functions) and BOOT-LOADER (84 functions) under Ghidra 12.2,
+  decompiled output in `ghidra-export/`, full report in `GHIDRA.md`.
+  Verdicts: DAC detect CONFIRMED, brightness-0 mechanism CONFIRMED (with
+  the exact minimal fix), shuffle/localised to `FUN_8005dfc0` /
+  `FUN_8005d57c` / `FUN_80063234` (live trigger still needs one UART run).
+  Corrections vs. the objdump-only pass: there IS a PRNG (LCG, see §4.7);
+  decompiler `DAT_` labels are literal-pool addresses, not variables
+  (real codec-type byte is `0x800b7c10`).
+- **JDK situation:** at task start no JDK existed on this VM. The
+  foreground `apt-get install openjdk-25-jdk` eventually completed (exit
+  0, ~11 min, slow mirror) — Ubuntu OpenJDK 25.0.5.1 now at
+  `/usr/lib/jvm/java-25-openjdk-amd64`. All Ghidra runs actually used the
+  Temurin JDK 25.0.5.1 tarball at `~/tools/jdk-25/jdk-25.0.5.1+2`
+  (durable: apt installs do not survive VM replacement). Either works;
+  use the `~/tools` one for future Ghidra runs.
+- `python3-capstone` 4.0.2 is now installed (via apt) and was used to
+  cross-check the DAC-detect and brightness findings — both agree with
+  Ghidra and objdump.
 - The ES9318C question can only be settled finally by the physical
   teardown (chip markings on Omar's unit when it arrives from Taobao).
   Firmware evidence says the driver is ess9038q2m / ess9118ec only.
@@ -186,4 +212,9 @@ BOOT-LOADER contains the updater: NXP MCUXpresso SDK for MIMXRT1052
 - `entries_v6.2.txt`, `entries_v3.0.txt`, `entries_v6.8.txt` (parsed listings)
 - `extracted_v6.2/`, `extracted_v3.0/`, `extracted_v6.8/` (all entries;
   CZip blobs decompressed + CRC-verified, the rest raw)
+- `GHIDRA.md` (Ghidra + ARM RE report, 2026-12-02), `ghidra/` (Ghidra
+  project `T3D`, 18 MB — NOT committed), `ghidra-export/` (decompiled
+  output, Ghidra scripts, function inventories — NOT committed),
+  `work/mainapp_v62.asm` (full objdump disassembly, 424,747 lines),
+  `jdk-install.log`
 - `NOTES.md` (this file)
