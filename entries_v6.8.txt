@@ -1,0 +1,165 @@
+header: {'table_off': 128, 'total_size': 3825784, 'unk_0c': 2470578296, 'ver': b'VER2', 'version': 1544, 'date': 132778525, 'count': 163, 'brand': 'F.AUDIO', 'model': 'T3Direct'} file len: 3825784
+data offsets monotonic increasing: True
+  0 BOOT-LOADER                  field0=   12930 gap=   12930 off=0x00290e czip=True
+  1 MAINAPP                      field0=  688021 gap=  688021 off=0x005b90 czip=True
+  2 TOUCH-FW                     field0=   10429 gap=   10429 off=0x0adb25 czip=True
+  3 poweron.png                  field0=   93384 gap=   93384 off=0x0b03e2 czip=False
+  4 pwroff0.png                  field0=   86096 gap=   86096 off=0x0c70aa czip=False
+  5 pwroff1.png                  field0=   77324 gap=   77324 off=0x0dc0fa czip=False
+  6 pwroff2.png                  field0=   62176 gap=   62176 off=0x0eef06 czip=False
+  7 pwroff3.png                  field0=   54740 gap=   54740 off=0x0fe1e6 czip=False
+  8 pwroff4.png                  field0=   51262 gap=   51262 off=0x10b7ba czip=False
+  9 pwroff5.png                  field0=   46008 gap=   46008 off=0x117ff8 czip=False
+ 10 pwroff6.png                  field0=   39024 gap=   39024 off=0x1233b0 czip=False
+ 11 pwroff7.png                  field0=   32524 gap=   32524 off=0x12cc20 czip=False
+ 12 pwroff8.png                  field0=   22361 gap=   22361 off=0x134b2c czip=False
+ 13 pwroff9.png                  field0=    7512 gap=    7512 off=0x13a285 czip=False
+ 14 font_16.fnt                  field0= 1090724 gap= 1090724 off=0x13bfdd czip=False
+ 15 unicode.dat                  field0=  336452 gap=  336452 off=0x246481 czip=False
+ 16 uitext.uid                   field0=   31036 gap=   31036 off=0x2986c5 czip=False
+ 17 UI\color.ini                 field0=     132 gap=     132 off=0x2a0001 czip=False
+ 18 UI\DESKTOP\MUSIC.PNG         field0=    7640 gap=    7640 off=0x2a0085 czip=False
+ 19 UI\DESKTOP\FOLDER.PNG        field0=    4149 gap=    4149 off=0x2a1e5d czip=False
+ 20 UI\DESKTOP\BTAMP.PNG         field0=    7070 gap=    7070 off=0x2a2e92 czip=False
+ 21 UI\DESKTOP\SETUP.PNG         field0=    6579 gap=    6579 off=0x2a4a30 czip=False
+ 22 UI\DESKTOP\MSETUP.PNG        field0=    4719 gap=    4719 off=0x2a63e3 czip=False
+ 23 UI\DESKTOP\LEFTTOP.png       field0=     136 gap=     136 off=0x2a7652 czip=False
+ 24 UI\DESKTOP\RIGHTTOP.png      field0=     125 gap=     125 off=0x2a76da czip=False
+ 25 UI\DESKTOP\LEFTBOT.png       field0=     129 gap=     129 off=0x2a7757 czip=False
+ 26 UI\DESKTOP\RIGHTBOT.png      field0=     116 gap=     116 off=0x2a77d8 czip=False
+ 27 UI\DESKTOP\SCAN1.png         field0=    2763 gap=    2763 off=0x2a784c czip=False
+ 28 UI\DESKTOP\SCAN2.png         field0=    2809 gap=    2809 off=0x2a8317 czip=False
+ 29 UI\DESKTOP\SCAN3.png         field0=    2880 gap=    2880 off=0x2a8e10 czip=False
+ 30 UI\DESKTOP\SCAN4.png         field0=    2945 gap=    2945 off=0x2a9950 czip=False
+ 31 UI\DESKTOP\RETURN.RAW        field0=    6408 gap=    6408 off=0x2aa4d1 czip=False
+ 32 UI\DESKTOP\RETURN1.RAW       field0=    6408 gap=    6408 off=0x2abdd9 czip=False
+ 33 UI\DESKTOP\BATTERY0.PNG      field0=    1850 gap=    1850 off=0x2ad6e1 czip=False
+ 34 UI\DESKTOP\BATTERY1.PNG      field0=     187 gap=     187 off=0x2ade1b czip=False
+ 35 UI\DESKTOP\L_NUM_0.PNG       field0=     527 gap=     527 off=0x2aded6 czip=False
+ 36 UI\DESKTOP\L_NUM_1.PNG       field0=     239 gap=     239 off=0x2ae0e5 czip=False
+ 37 UI\DESKTOP\L_NUM_2.PNG       field0=     475 gap=     475 off=0x2ae1d4 czip=False
+ 38 UI\DESKTOP\L_NUM_3.PNG       field0=     546 gap=     546 off=0x2ae3af czip=False
+ 39 UI\DESKTOP\L_NUM_4.PNG       field0=     362 gap=     362 off=0x2ae5d1 czip=False
+ 40 UI\DESKTOP\L_NUM_5.PNG       field0=     459 gap=     459 off=0x2ae73b czip=False
+ 41 UI\DESKTOP\L_NUM_6.PNG       field0=     598 gap=     598 off=0x2ae906 czip=False
+ 42 UI\DESKTOP\L_NUM_7.PNG       field0=     390 gap=     390 off=0x2aeb5c czip=False
+ 43 UI\DESKTOP\L_NUM_8.PNG       field0=     608 gap=     608 off=0x2aece2 czip=False
+ 44 UI\DESKTOP\L_NUM_9.PNG       field0=     595 gap=     595 off=0x2aef42 czip=False
+ 45 UI\DESKTOP\L_MAOHAO.PNG      field0=     265 gap=     265 off=0x2af195 czip=False
+ 46 UI\DESKTOP\OUTPUT.PNG        field0=    1658 gap=    1658 off=0x2af29e czip=False
+ 47 UI\DESKTOP\LOCKSCR.PNG       field0=    2030 gap=    2030 off=0x2af918 czip=False
+ 48 UI\DESKTOP\UNLOCKSR.PNG      field0=    1899 gap=    1899 off=0x2b0106 czip=False
+ 49 UI\DESKTOP\SMALLP.RAW        field0=    1032 gap=    1032 off=0x2b0871 czip=False
+ 50 UI\DESKTOP\BIGP.RAW          field0=    1032 gap=    1032 off=0x2b0c79 czip=False
+ 51 UI\DESKTOP\MSC_DV.PNG        field0=    2659 gap=    2659 off=0x2b1081 czip=False
+ 52 UI\DESKTOP\MSC_PC.PNG        field0=   12507 gap=   12507 off=0x2b1ae4 czip=False
+ 53 UI\DESKTOP\MSC_2PC.PNG       field0=     246 gap=     246 off=0x2b4bbf czip=False
+ 54 UI\DESKTOP\MSC_2DV.PNG       field0=     233 gap=     233 off=0x2b4cb5 czip=False
+ 55 UI\STATUS\BATTERY.PNG        field0=    2075 gap=    2075 off=0x2b4d9e czip=False
+ 56 UI\STATUS\BATTERY1.PNG       field0=    2086 gap=    2086 off=0x2b55b9 czip=False
+ 57 UI\STATUS\BATTERY2.PNG       field0=     135 gap=     135 off=0x2b5ddf czip=False
+ 58 UI\STATUS\BATTERY3.PNG       field0=     137 gap=     137 off=0x2b5e66 czip=False
+ 59 UI\STATUS\CLOCK.PNG          field0=    2114 gap=    2114 off=0x2b5eef czip=False
+ 60 UI\STATUS\SPEAK.PNG          field0=     214 gap=     214 off=0x2b6731 czip=False
+ 61 UI\STATUS\BT.PNG             field0=     261 gap=     261 off=0x2b6807 czip=False
+ 62 UI\STATUS\0.PNG              field0=     254 gap=     254 off=0x2b690c czip=False
+ 63 UI\STATUS\1.PNG              field0=     169 gap=     169 off=0x2b6a0a czip=False
+ 64 UI\STATUS\2.PNG              field0=     242 gap=     242 off=0x2b6ab3 czip=False
+ 65 UI\STATUS\3.PNG              field0=     256 gap=     256 off=0x2b6ba5 czip=False
+ 66 UI\STATUS\4.PNG              field0=     222 gap=     222 off=0x2b6ca5 czip=False
+ 67 UI\STATUS\5.PNG              field0=     237 gap=     237 off=0x2b6d83 czip=False
+ 68 UI\STATUS\6.PNG              field0=     273 gap=     273 off=0x2b6e70 czip=False
+ 69 UI\STATUS\7.PNG              field0=     224 gap=     224 off=0x2b6f81 czip=False
+ 70 UI\STATUS\8.PNG              field0=     260 gap=     260 off=0x2b7061 czip=False
+ 71 UI\STATUS\9.PNG              field0=     278 gap=     278 off=0x2b7165 czip=False
+ 72 UI\STATUS\MH.PNG             field0=     168 gap=     168 off=0x2b727b czip=False
+ 73 UI\STATUS\T.PNG              field0=     616 gap=     616 off=0x2b7323 czip=False
+ 74 UI\STATUS\B.PNG              field0=     111 gap=     111 off=0x2b758b czip=False
+ 75 UI\STATUS\L.PNG              field0=     122 gap=     122 off=0x2b75fa czip=False
+ 76 UI\STATUS\P.PNG              field0=     111 gap=     111 off=0x2b7674 czip=False
+ 77 UI\STATUS\C.PNG              field0=     559 gap=     559 off=0x2b76e3 czip=False
+ 78 UI\STATUS\S.PNG              field0=     530 gap=     530 off=0x2b7912 czip=False
+ 79 UI\STATUS\A.PNG              field0=     380 gap=     380 off=0x2b7b24 czip=False
+ 80 UI\STATUS\H.PNG              field0=     510 gap=     510 off=0x2b7ca0 czip=False
+ 81 UI\FOLDER\ALLMUSIC.RAW       field0=     792 gap=     792 off=0x2b7e9e czip=False
+ 82 UI\FOLDER\FAVIRATE.RAW       field0=     792 gap=     792 off=0x2b81b6 czip=False
+ 83 UI\FOLDER\RECENT.RAW         field0=     792 gap=     792 off=0x2b84ce czip=False
+ 84 UI\FOLDER\ALBUM.RAW          field0=     792 gap=     792 off=0x2b87e6 czip=False
+ 85 UI\FOLDER\ARTIST.RAW         field0=     792 gap=     792 off=0x2b8afe czip=False
+ 86 UI\FOLDER\GENER.RAW          field0=     792 gap=     792 off=0x2b8e16 czip=False
+ 87 UI\FOLDER\FOLDER.RAW         field0=     792 gap=     792 off=0x2b912e czip=False
+ 88 UI\FOLDER\PICTURE.RAW        field0=     792 gap=     792 off=0x2b9446 czip=False
+ 89 UI\FOLDER\MUSIC.RAW          field0=     792 gap=     792 off=0x2b975e czip=False
+ 90 UI\FOLDER\UNKNOW.RAW         field0=     792 gap=     792 off=0x2b9a76 czip=False
+ 91 UI\SETUP\L-ARROW.RAW         field0=    1772 gap=    1772 off=0x2b9d8e czip=False
+ 92 UI\SETUP\R-ARROW.RAW         field0=    1772 gap=    1772 off=0x2ba47a czip=False
+ 93 UI\SETUP\FUNCDIS.RAW         field0=    5192 gap=    5192 off=0x2bab66 czip=False
+ 94 UI\SETUP\FUNC_EN.RAW         field0=    5192 gap=    5192 off=0x2bbfae czip=False
+ 95 UI\SETUP\SELECT.RAW          field0=    1944 gap=    1944 off=0x2bd3f6 czip=False
+ 96 UI\SETUP\MBFIRST.PNG         field0=     582 gap=     582 off=0x2bdb8e czip=False
+ 97 UI\SETUP\MBFIRST1.PNG        field0=     657 gap=     657 off=0x2bddd4 czip=False
+ 98 UI\SETUP\MBNORMAL.PNG        field0=     346 gap=     346 off=0x2be065 czip=False
+ 99 UI\SETUP\MBNORMA1.PNG        field0=     348 gap=     348 off=0x2be1bf czip=False
+100 UI\SETUP\BRIGHT0.PNG         field0=     438 gap=     438 off=0x2be31b czip=False
+101 UI\SETUP\BRIGHT1.PNG         field0=     440 gap=     440 off=0x2be4d1 czip=False
+102 UI\SETUP\BLEFT.RAW           field0=    2584 gap=    2584 off=0x2be689 czip=False
+103 UI\SETUP\RLEFT.RAW           field0=    2584 gap=    2584 off=0x2bf0a1 czip=False
+104 UI\SETUP\BLEFT1.RAW          field0=    2584 gap=    2584 off=0x2bfab9 czip=False
+105 UI\SETUP\RLEFT1.RAW          field0=    2584 gap=    2584 off=0x2c04d1 czip=False
+106 UI\PLAYBACK\PLAY.RAW         field0=    6408 gap=    6408 off=0x2c0ee9 czip=False
+107 UI\PLAYBACK\PAUSE.RAW        field0=    6408 gap=    6408 off=0x2c27f1 czip=False
+108 UI\PLAYBACK\PLYPAUSE.RAW     field0=    6408 gap=    6408 off=0x2c40f9 czip=False
+109 UI\PLAYBACK\PREVTRCK.RAW     field0=    6408 gap=    6408 off=0x2c5a01 czip=False
+110 UI\PLAYBACK\NEXTTRCK.RAW     field0=    6408 gap=    6408 off=0x2c7309 czip=False
+111 UI\PLAYBACK\NUM_0.RAW        field0=     404 gap=     404 off=0x2c8c11 czip=False
+112 UI\PLAYBACK\NUM_1.RAW        field0=     404 gap=     404 off=0x2c8da5 czip=False
+113 UI\PLAYBACK\NUM_2.RAW        field0=     404 gap=     404 off=0x2c8f39 czip=False
+114 UI\PLAYBACK\NUM_3.RAW        field0=     404 gap=     404 off=0x2c90cd czip=False
+115 UI\PLAYBACK\NUM_4.RAW        field0=     404 gap=     404 off=0x2c9261 czip=False
+116 UI\PLAYBACK\NUM_5.RAW        field0=     404 gap=     404 off=0x2c93f5 czip=False
+117 UI\PLAYBACK\NUM_6.RAW        field0=     404 gap=     404 off=0x2c9589 czip=False
+118 UI\PLAYBACK\NUM_7.RAW        field0=     404 gap=     404 off=0x2c971d czip=False
+119 UI\PLAYBACK\NUM_8.RAW        field0=     404 gap=     404 off=0x2c98b1 czip=False
+120 UI\PLAYBACK\NUM_9.RAW        field0=     404 gap=     404 off=0x2c9a45 czip=False
+121 UI\PLAYBACK\MAOHAO.RAW       field0=     328 gap=     328 off=0x2c9bd9 czip=False
+122 UI\PLAYBACK\LINE.RAW         field0=     328 gap=     328 off=0x2c9d21 czip=False
+123 UI\PLAYBACK\POINT.RAW        field0=    1304 gap=    1304 off=0x2c9e69 czip=False
+124 UI\PLAYBACK\POINT-B.RAW      field0=    1304 gap=    1304 off=0x2ca381 czip=False
+125 UI\PLAYBACK\FUNC_A.RAW       field0=    1608 gap=    1608 off=0x2ca899 czip=False
+126 UI\PLAYBACK\FUNC_B.RAW       field0=    1608 gap=    1608 off=0x2caee1 czip=False
+127 UI\PLAYBACK\FUNC_C.RAW       field0=    1608 gap=    1608 off=0x2cb529 czip=False
+128 UI\PLAYBACK\ALBUM0.RAW       field0=   59544 gap=   59544 off=0x2cbb71 czip=False
+129 UI\PLAYBACK\ALBUM1.RAW       field0=   59544 gap=   59544 off=0x2da409 czip=False
+130 UI\PLAYBACK\ALBUM2.RAW       field0=   59544 gap=   59544 off=0x2e8ca1 czip=False
+131 UI\PLAYBACK\ALBUM3.RAW       field0=   59544 gap=   59544 off=0x2f7539 czip=False
+132 UI\PLAYBACK\ALBUM4.RAW       field0=   59544 gap=   59544 off=0x305dd1 czip=False
+133 UI\PLAYBACK\ALBUM5.RAW       field0=   59544 gap=   59544 off=0x314669 czip=False
+134 UI\PLAYBACK\ALBUM6.RAW       field0=   59544 gap=   59544 off=0x322f01 czip=False
+135 UI\PLAYBACK\ALBUM7.RAW       field0=   59544 gap=   59544 off=0x331799 czip=False
+136 UI\PLAYBACK\ALBUM8.RAW       field0=   59544 gap=   59544 off=0x340031 czip=False
+137 UI\PLAYBACK\ALBUM9.RAW       field0=   59544 gap=   59544 off=0x34e8c9 czip=False
+138 UI\PLAYBACK\ALBUMA.RAW       field0=   59544 gap=   59544 off=0x35d161 czip=False
+139 UI\PLAYBACK\ALBUMB.RAW       field0=   59544 gap=   59544 off=0x36b9f9 czip=False
+140 UI\PLAYBACK\MORE.RAW         field0=    6408 gap=    6408 off=0x37a291 czip=False
+141 UI\SETUP\FMT00.PNG           field0=     153 gap=     153 off=0x37bb99 czip=False
+142 UI\SETUP\FMT01.PNG           field0=     171 gap=     171 off=0x37bc32 czip=False
+143 UI\SETUP\FMT02.PNG           field0=     171 gap=     171 off=0x37bcdd czip=False
+144 UI\SETUP\FMT03.PNG           field0=     172 gap=     172 off=0x37bd88 czip=False
+145 UI\SETUP\FMT04.PNG           field0=     173 gap=     173 off=0x37be34 czip=False
+146 UI\SETUP\FMT05.PNG           field0=     172 gap=     172 off=0x37bee1 czip=False
+147 UI\SETUP\FMT06.PNG           field0=     173 gap=     173 off=0x37bf8d czip=False
+148 UI\SETUP\FMT07.PNG           field0=     172 gap=     172 off=0x37c03a czip=False
+149 UI\SETUP\FMT08.PNG           field0=     171 gap=     171 off=0x37c0e6 czip=False
+150 UI\SETUP\FMT09.PNG           field0=     170 gap=     170 off=0x37c191 czip=False
+151 UI\SETUP\FMT10.PNG           field0=     169 gap=     169 off=0x37c23b czip=False
+152 UI\SETUP\FMT11.PNG           field0=     170 gap=     170 off=0x37c2e4 czip=False
+153 UI\SETUP\FMT12.PNG           field0=     171 gap=     171 off=0x37c38e czip=False
+154 UI\SETUP\FMT13.PNG           field0=     172 gap=     172 off=0x37c439 czip=False
+155 UI\SETUP\FMT14.PNG           field0=     173 gap=     173 off=0x37c4e5 czip=False
+156 UI\SETUP\FMT15.PNG           field0=     172 gap=     172 off=0x37c592 czip=False
+157 UI\SETUP\FMT16.PNG           field0=     173 gap=     173 off=0x37c63e czip=False
+158 UI\SETUP\FMT17.PNG           field0=     172 gap=     172 off=0x37c6eb czip=False
+159 UI\SETUP\FMT18.PNG           field0=     171 gap=     171 off=0x37c797 czip=False
+160 UI\SETUP\FMT19.PNG           field0=     170 gap=     170 off=0x37c842 czip=False
+161 UI\SETUP\FMT20.PNG           field0=   31092 gap=   31092 off=0x37c8ec czip=False
+162 UI\PLAYBACK\BTLYRIC.PNG      field0=  138776 gap=  138776 off=0x384260 czip=False
